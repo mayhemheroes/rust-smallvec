@@ -1,0 +1,24 @@
+[package]
+name = "smallvec-mayhem-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+
+[package.metadata]
+cargo-fuzz = true
+
+# smallvec is a real library crate, so we depend on it as a library (no #[path]
+# include of upstream src needed). The harness drives its PUBLIC API.
+[dependencies]
+libfuzzer-sys = "0.4"
+smallvec = { path = "../.." }
+
+# Standalone fuzz crate, not part of any parent workspace.
+[workspace]
+members = ["."]
+
+[[bin]]
+name = "smallvec-fuzz"
+path = "fuzz_targets/smallvec-fuzz.rs"
+test = false
+doc = false

@@ -1,0 +1,15 @@
+# smallvec in-process libFuzzer target (cargo-fuzz / libfuzzer-sys).
+project: mayhemheroes/rust-smallvec
+target: smallvec_ops
+image: mayhemheroes/rust-smallvec:latest
+
+cmds:
+  - cmd: /mayhem/smallvec-fuzz
+    libfuzzer: true
+
+# Benign seed corpus (spec §9): fresh target slug with no server-side corpus fails
+# the regression smoketest -> has_critical_errors. Top-level testsuite (nesting it
+# under the cmd is a Mayhemfile schema error). Pure-replay -runs=0 exits 0.
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/smallvec_ops/testsuite
